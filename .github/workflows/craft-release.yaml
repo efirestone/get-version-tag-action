@@ -77,6 +77,10 @@ jobs:
           body: ${{ steps.releasemessage.outputs.release_message }}
           draft: false
           prerelease: false
+      # The release above creates the tag through the API, so fetch it before
+      # moving the major/minor tags to it.
+      - name: Fetch release tag
+        run: git fetch --tags origin
       - name: Updated related tags
         uses: haya14busa/action-update-semver@v1
         with:
